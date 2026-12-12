@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { TranslationService } from '../../core/i18n/translation.service';
 import { GenericButtonComponent } from '../../shared/components/generic-button/generic-button.component';
 
 @Component({
@@ -19,13 +20,13 @@ import { GenericButtonComponent } from '../../shared/components/generic-button/g
         404
       </p>
       <h1 class="mt-2 mb-0 text-2xl font-bold tracking-tight text-[var(--app-text)]">
-        Page not found
+        {{ i18n.t('notFound.title') }}
       </h1>
       <p class="mt-3 mb-6 text-sm text-[var(--app-text-muted)]">
-        The page you requested does not exist or may have been moved.
+        {{ i18n.t('notFound.description') }}
       </p>
       <app-generic-button
-        label="Back to Tracks"
+        [label]="i18n.t('notFound.backToTracks')"
         icon="pi pi-arrow-left"
         (clicked)="goToTracks()"
       />
@@ -34,6 +35,7 @@ import { GenericButtonComponent } from '../../shared/components/generic-button/g
 })
 export class NotFoundComponent {
   private readonly router = inject(Router);
+  protected readonly i18n = inject(TranslationService);
 
   protected goToTracks(): void {
     void this.router.navigate(['/tracks']);
