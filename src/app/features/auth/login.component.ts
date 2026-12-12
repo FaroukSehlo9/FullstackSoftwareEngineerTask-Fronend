@@ -6,6 +6,7 @@ import { Password } from 'primeng/password';
 import { finalize } from 'rxjs';
 import { extractApiError, isHttpErrorHandled } from '../../core/api/api-error.util';
 import { AuthService } from '../../core/auth/auth.service';
+import { TranslationService } from '../../core/i18n/translation.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { GenericButtonComponent } from '../../shared/components/generic-button/generic-button.component';
 
@@ -25,9 +26,11 @@ import { GenericButtonComponent } from '../../shared/components/generic-button/g
             <i class="pi pi-sign-in text-lg" aria-hidden="true"></i>
           </span>
           <div>
-            <h1 class="m-0 text-xl font-bold tracking-tight text-[var(--app-text)]">Sign in</h1>
+            <h1 class="m-0 text-xl font-bold tracking-tight text-[var(--app-text)]">
+              {{ i18n.t('login.title') }}
+            </h1>
             <p class="mt-0.5 mb-0 text-sm text-[var(--app-text-muted)]">
-              Authenticate to enable track and distribution updates
+              {{ i18n.t('login.subtitle') }}
             </p>
           </div>
         </div>
@@ -39,11 +42,11 @@ import { GenericButtonComponent } from '../../shared/components/generic-button/g
             <div class="flex items-center gap-2 text-[var(--app-text)]">
               <i class="pi pi-check-circle text-[var(--app-accent)]" aria-hidden="true"></i>
               <span>
-                Signed in as <strong>{{ authService.username() }}</strong>
+                {{ i18n.t('login.signedInAs') }} <strong>{{ authService.username() }}</strong>
               </span>
             </div>
             <app-generic-button
-              label="Continue"
+              [label]="i18n.t('login.continue')"
               size="small"
               variant="text"
               (clicked)="navigateToReturnUrl()"
@@ -54,7 +57,7 @@ import { GenericButtonComponent } from '../../shared/components/generic-button/g
         <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4" novalidate>
           <div class="space-y-1.5">
             <label for="login-username" class="block text-sm font-medium text-[var(--app-text)]">
-              Username
+              {{ i18n.t('login.username') }}
             </label>
             <input
               id="login-username"
@@ -62,19 +65,19 @@ import { GenericButtonComponent } from '../../shared/components/generic-button/g
               pInputText
               formControlName="username"
               autocomplete="username"
-              placeholder="Enter username"
+              [placeholder]="i18n.t('login.usernamePlaceholder')"
               class="w-full"
               [class.ng-invalid]="showFieldError('username')"
               [class.ng-dirty]="showFieldError('username')"
             />
             @if (showFieldError('username')) {
-              <p class="m-0 text-xs text-red-500">Username is required.</p>
+              <p class="m-0 text-xs text-red-500">{{ i18n.t('login.usernameRequired') }}</p>
             }
           </div>
 
           <div class="space-y-1.5">
             <label for="login-password" class="block text-sm font-medium text-[var(--app-text)]">
-              Password
+              {{ i18n.t('login.password') }}
             </label>
             <p-password
               inputId="login-password"
@@ -83,17 +86,17 @@ import { GenericButtonComponent } from '../../shared/components/generic-button/g
               [toggleMask]="true"
               [fluid]="true"
               autocomplete="current-password"
-              placeholder="Enter password"
+              [placeholder]="i18n.t('login.passwordPlaceholder')"
             />
             @if (showFieldError('password')) {
-              <p class="m-0 text-xs text-red-500">Password is required.</p>
+              <p class="m-0 text-xs text-red-500">{{ i18n.t('login.passwordRequired') }}</p>
             }
           </div>
 
           <div class="pt-2">
             <app-generic-button
               type="submit"
-              label="Sign in"
+              [label]="i18n.t('login.submit')"
               icon="pi pi-sign-in"
               [fluid]="true"
               [loading]="isSubmitting()"
@@ -111,6 +114,7 @@ export class LoginComponent {
   private readonly router = inject(Router);
   private readonly notifications = inject(NotificationService);
   protected readonly authService = inject(AuthService);
+  protected readonly i18n = inject(TranslationService);
 
   protected readonly isSubmitting = signal(false);
   protected readonly submitted = signal(false);
@@ -147,12 +151,15 @@ export class LoginComponent {
       .pipe(finalize(() => this.isSubmitting.set(false)))
       .subscribe({
         next: (session) => {
-          this.notifications.success(`Welcome back, ${session.username}.`, 'Signed in');
+          this.notifications.success(
+            this.i18n.tf('auth.welcomeBack', { username: session.username }),
+            this.i18n.t('auth.signedInTitle'),
+          );
           this.navigateToReturnUrl();
         },
         error: (error: unknown) => {
           if (!isHttpErrorHandled(error)) {
-            this.notifications.error(extractApiError(error, 'Unable to sign in.'));
+            this.notifications.error(extractApiError(error, this.i18n.t('auth.unableToSignIn')));
           }
         },
       });

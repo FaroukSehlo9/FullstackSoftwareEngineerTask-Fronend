@@ -1,7 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Dialog } from 'primeng/dialog';
+import { TranslationService } from '../../core/i18n/translation.service';
 import { GenericButtonComponent } from '../../shared/components/generic-button/generic-button.component';
 import { WriteAccessService } from './write-access.service';
+
+const DEFAULT_EN_DESCRIPTION = 'You need to sign in to create or modify records.';
 
 @Component({
   selector: 'app-auth-required-dialog',
@@ -9,7 +12,7 @@ import { WriteAccessService } from './write-access.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <p-dialog
-      header="Sign in required"
+      [header]="i18n.t('auth.dialogHeader')"
       [modal]="true"
       [closable]="true"
       [dismissableMask]="true"
@@ -28,10 +31,10 @@ import { WriteAccessService } from './write-access.service';
 
         <div class="space-y-1.5">
           <p class="m-0 text-sm font-medium text-[var(--app-text)]">
-            Authentication is required for write actions
+            {{ i18n.t('auth.dialogTitle') }}
           </p>
           <p class="m-0 text-sm text-[var(--app-text-muted)]">
-            {{ writeAccess.pendingActionDescription() }}
+            {{ dialogDescription() }}
           </p>
         </div>
       </div>
@@ -39,13 +42,13 @@ import { WriteAccessService } from './write-access.service';
       <ng-template #footer>
         <div class="flex w-full items-center justify-end gap-2 pt-2">
           <app-generic-button
-            label="Cancel"
+            [label]="i18n.t('auth.dialogCancel')"
             variant="outlined"
             severity="secondary"
             (clicked)="writeAccess.cancel()"
           />
           <app-generic-button
-            label="Go to Login"
+            [label]="i18n.t('auth.dialogGoToLogin')"
             icon="pi pi-sign-in"
             (clicked)="writeAccess.goToLogin()"
           />
@@ -56,6 +59,15 @@ import { WriteAccessService } from './write-access.service';
 })
 export class AuthRequiredDialogComponent {
   protected readonly writeAccess = inject(WriteAccessService);
+  protected readonly i18n = inject(TranslationService);
+
+  protected readonly dialogDescription = computed(() => {
+    const raw = this.writeAccess.pendingActionDescription();
+    if (!raw || raw === DEFAULT_EN_DESCRIPTION) {
+      return this.i18n.t('auth.dialogDefaultDescription');
+    }
+    return raw;
+  });
 
   protected onVisibleChange(visible: boolean): void {
     if (!visible) {

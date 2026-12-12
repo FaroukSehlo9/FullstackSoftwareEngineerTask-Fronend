@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Toast } from 'primeng/toast';
 import { AuthRequiredDialogComponent } from './core/auth/auth-required-dialog.component';
+import { TranslationService } from './core/i18n/translation.service';
 import { AppShellComponent } from './layout/app-shell/app-shell.component';
 
 @Component({
@@ -10,4 +11,6 @@ import { AppShellComponent } from './layout/app-shell/app-shell.component';
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App {}
+export class App {
+  protected readonly i18n = inject(TranslationService);
+}

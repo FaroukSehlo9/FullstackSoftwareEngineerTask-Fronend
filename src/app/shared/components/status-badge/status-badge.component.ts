@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { Tag } from 'primeng/tag';
+import { TranslationService } from '../../../core/i18n/translation.service';
 
 type TagSeverity = 'success' | 'secondary' | 'info' | 'warn' | 'danger' | 'contrast';
 
@@ -28,7 +29,7 @@ const DEFAULT_STATUS_PRESENTATION: StatusPresentation = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <p-tag
-      [value]="status()"
+      [value]="displayLabel()"
       [severity]="presentation().severity"
       [icon]="showIcon() ? presentation().icon : undefined"
       [rounded]="rounded()"
@@ -36,9 +37,13 @@ const DEFAULT_STATUS_PRESENTATION: StatusPresentation = {
   `,
 })
 export class StatusBadgeComponent {
+  private readonly i18n = inject(TranslationService);
+
   readonly status = input.required<string>();
   readonly showIcon = input<boolean>(true);
   readonly rounded = input<boolean>(true);
+
+  protected readonly displayLabel = computed(() => this.i18n.translateStatus(this.status()));
 
   protected readonly presentation = computed<StatusPresentation>(() => {
     const normalized = this.status().trim().toLowerCase();
