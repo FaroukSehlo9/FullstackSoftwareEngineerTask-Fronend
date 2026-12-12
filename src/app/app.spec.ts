@@ -46,6 +46,7 @@ describe('App', () => {
 
     expect(text).toContain('Takwene Track Distribution');
     expect(text).toContain('Tracks');
+    expect(text).toContain('Artists');
     expect(text).toContain('DSPs & Enums');
     expect(text).toContain('Login');
     expect(text).toContain('Developed by Farouk Abdelsamie');

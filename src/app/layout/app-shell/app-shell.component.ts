@@ -7,7 +7,7 @@ import { NotificationService } from '../../core/services/notification.service';
 import { GenericButtonComponent } from '../../shared/components/generic-button/generic-button.component';
 
 interface NavLinkItem {
-  labelKey: 'nav.tracks' | 'nav.dsps';
+  labelKey: 'nav.tracks' | 'nav.artists' | 'nav.dsps';
   route: string;
   icon: string;
 }
@@ -146,6 +146,7 @@ export class AppShellComponent {
 
   protected readonly navLinks: readonly NavLinkItem[] = [
     { labelKey: 'nav.tracks', route: '/tracks', icon: 'pi pi-list' },
+    { labelKey: 'nav.artists', route: '/artists', icon: 'pi pi-users' },
     { labelKey: 'nav.dsps', route: '/dsps', icon: 'pi pi-server' },
   ];
 
