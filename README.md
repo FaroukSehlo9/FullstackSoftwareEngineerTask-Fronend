@@ -2,9 +2,10 @@
 
 Music Track & DSP Distribution Management frontend built with Angular standalone components, TypeScript, Tailwind CSS v4, PrimeNG (Aura theme), and PrimeIcons.
 
-- **Backend API:** `https://fullstacksoftwareengineertask-backend.runasp.net`
+- **Live Frontend:** `http://fullstacksoftwareengineertask-fronend.runasp.net`
+- **Live Backend API:** `https://fullstacksoftwareengineertask-backend.runasp.net`
 - **Local Frontend Dev URL:** `http://localhost:4200`
-- **Production Static Output:** `dist/FullstackSoftwareEngineerTask-Fronend/browser` (with IIS/RunASP SPA fallback via `public/web.config`; update with your hosted MonsterASP.NET frontend URL upon deployment)
+- **Production Static Output:** `dist/FullstackSoftwareEngineerTask-Fronend/browser` (with IIS/RunASP SPA fallback via `public/web.config`)
 
 ---
 
@@ -97,8 +98,8 @@ FullstackSoftwareEngineerTask-Fronend/
 
 ### Environment Configuration
 The backend base URL is configured in:
-- [src/environments/environment.ts](file:///g:/programing/csharpe/3.API/FullstackSoftwareEngineerTask-Fronend/src/environments/environment.ts)
-- [src/environments/environment.prod.ts](file:///g:/programing/csharpe/3.API/FullstackSoftwareEngineerTask-Fronend/src/environments/environment.prod.ts)
+- [src/environments/environment.ts](src/environments/environment.ts)
+- [src/environments/environment.prod.ts](src/environments/environment.prod.ts)
 
 ```ts
 export const environment = {
