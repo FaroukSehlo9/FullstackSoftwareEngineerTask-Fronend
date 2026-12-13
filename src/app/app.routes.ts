@@ -4,6 +4,18 @@ import { NotFoundComponent } from './features/not-found/not-found.component';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'tracks' },
+  {
+    path: 'tracks',
+    loadComponent: () =>
+      import('./features/tracks/pages/tracks-page.component').then((m) => m.TracksPageComponent),
+  },
+  {
+    path: 'tracks/:id',
+    loadComponent: () =>
+      import('./features/tracks/pages/track-detail-page.component').then(
+        (m) => m.TrackDetailPageComponent,
+      ),
+  },
   { path: 'login', component: LoginComponent },
   {
     path: 'artists',
