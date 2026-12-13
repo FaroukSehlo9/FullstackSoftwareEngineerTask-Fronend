@@ -1,11 +1,16 @@
 # FullstackSoftwareEngineerTask-Fronend
 
+Deployed frontend: https://fullstacksoftwareengineertask-fronend.runasp.net
+Backend API: https://fullstacksoftwareengineertask-backend.runasp.net
+
 Music Track & DSP Distribution Management frontend built with Angular standalone components, TypeScript, Tailwind CSS v4, PrimeNG (Aura theme), and PrimeIcons.
 
-- **Live Frontend:** `http://fullstacksoftwareengineertask-fronend.runasp.net`
-- **Live Backend API:** `https://fullstacksoftwareengineertask-backend.runasp.net`
 - **Local Frontend Dev URL:** `http://localhost:4200`
 - **Production Static Output:** `dist/FullstackSoftwareEngineerTask-Fronend/browser` (with IIS/RunASP SPA fallback via `public/web.config`)
+
+### Documentation
+- [README](./README.md)
+- [DECISIONS](./DECISIONS.md)
 
 ---
 
